@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Mapa interativo de dermátomos, miótomos e reflexos para o exame neurológico da radiculopatia, baseado no ISNCSCI." />
+    <meta name="theme-color" content="#1e3a5f" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>RadixMap · Dermátomos, miótomos e reflexos</title>
+  </head>
+  <body data-mode="explorar">
+    <a class="skip-link" href="#panel">Pular para o painel de detalhes</a>
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M16 5v22M16 9c-4 0-7 2-8 5M16 9c4 0 7 2 8 5M16 16c-3 0-6 2-7 5M16 16c3 0 6 2 7 5"/></svg>
+        <div>
+          <h1>RadixMap</h1>
+          <p>Dermátomos, miótomos e reflexos</p>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Modos">
+        <a href="#/explorar" data-tab="explorar">Explorar</a>
+        <a href="#/localizar" data-tab="localizar">Localizar raiz</a>
+        <a href="#/quiz" data-tab="quiz">Quiz</a>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="map-pane" aria-label="Mapa corporal">
+        <div class="toolbar">
+          <div class="search-wrap explorer-only">
+            <label class="visually-hidden" for="search">Buscar raiz, sintoma, músculo ou reflexo</label>
+            <input id="search" type="search" placeholder="Buscar: L5, pé caído, tríceps, aquileu…" autocomplete="off"
+              role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-list" />
+            <ul id="search-list" role="listbox" aria-label="Resultados da busca" hidden></ul>
+          </div>
+          <div class="toggles">
+            <label class="switch"><input id="toggle-all" type="checkbox" checked /><span>Mapa colorido</span></label>
+            <label class="switch"><input id="toggle-kp" type="checkbox" /><span>Pontos-chave</span></label>
+          </div>
+        </div>
+        <div id="roots" class="root-strip" aria-label="Raízes nervosas"></div>
+        <div class="stage-wrap">
+          <div id="map" class="map-stage"></div>
+          <div class="zoom" role="group" aria-label="Zoom do mapa">
+            <button id="zoom-in" type="button" aria-label="Aproximar">+</button>
+            <button id="zoom-out" type="button" aria-label="Afastar">−</button>
+            <button id="zoom-reset" type="button" aria-label="Restaurar zoom">⟲</button>
+          </div>
+          <div id="tooltip" class="tooltip" role="presentation" hidden></div>
+        </div>
+        <p class="map-note">Mapa esquemático baseado na figura do ISNCSCI. Os dermátomos variam entre pessoas e se sobrepõem: no exame, use os pontos-chave.</p>
+      </section>
+
+      <aside id="panel" class="side-pane" tabindex="-1" aria-label="Detalhes"></aside>
+    </main>
+
+    <div id="sr-status" class="visually-hidden" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+      <p>Ferramenta educacional. Não substitui avaliação clínica, exame físico completo nem exames de imagem.</p>
+      <p>Referências: ISNCSCI (ASIA/ISCoS, revisão 2019) · Hoppenfeld &amp; deBoer, <em>Orthopaedic Neurology</em>. Lista completa em <code>docs/referencias.md</code>.</p>
+    </footer>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
